@@ -18,7 +18,7 @@ export default {
     // (https://swiss.remneys.com). The worker rejects any job whose
     // appProjectId does not match this value, so builds for this repo must be
     // triggered with the Build E2E project's API key.
-    appProjectId: "b9a9efdf-53a5-4e7f-8de7-47e71b3565ab",
+    appProjectId: "5f95a318-ac30-4139-93e9-b89aa444df58",
     name: "SwissBuild Test",
     iosBundleId: "com.remneys.swissbuildtest",
     androidPackageName: "com.remneys.swissbuildtest",
