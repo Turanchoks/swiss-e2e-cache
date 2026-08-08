@@ -36,6 +36,11 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# generated native folders
-/ios
-/android
+# Native projects are COMMITTED (swiss-build workers run xcodebuild/gradlew
+# directly on a fresh clone — they do not run `expo prebuild`). Only the
+# install outputs stay ignored:
+ios/Pods/
+ios/build/
+
+# swiss-build run state
+.swiss-build/

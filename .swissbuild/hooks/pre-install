@@ -1,0 +1,9 @@
+#!/bin/sh
+# swiss-build lifecycle hook — dependency install (runs on the build worker
+# after checkout + build-cache restore, before the build action).
+#
+# JS deps only here: each hook has its own 10-minute timeout, so CocoaPods
+# install lives in the separate pre-build hook.
+set -eu
+echo "[pre-install] npm ci (node $(node --version), npm $(npm --version))"
+npm ci --no-audit --no-fund

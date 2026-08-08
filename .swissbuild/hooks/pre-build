@@ -1,0 +1,11 @@
+#!/bin/sh
+# swiss-build lifecycle hook — iOS CocoaPods install, right before the build
+# action. The committed ios/ project was generated with `npx expo prebuild`;
+# Pods/ is gitignored, so a fresh clone must `pod install` before xcodebuild.
+# Android needs nothing here: gradlew resolves its own dependencies.
+set -eu
+if [ "${SWISSBUILD_PLATFORM:-}" = "ios" ]; then
+  echo "[pre-build] pod install (CocoaPods $(pod --version))"
+  cd ios
+  pod install
+fi
